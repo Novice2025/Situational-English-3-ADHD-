@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXTATION: Lego Disruptive Chain Block Method™ - Story Mode 🚀</title>
+    <!-- Google Fonts for global typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+    <!--
+        INLINE STYLES FOR INITIAL LOAD AND ROBUSTNESS:
+        These styles are included directly in the HTML to ensure the core "Batman Computer / Star Wars Console"
+        aesthetic is present immediately upon load, even before external CSS might fully parse or if you're
+        viewing the raw HTML without a build process. They carefully implement the color variables and design
+        specifics from the NEXTATION WEBSITE COLOUR SYSTEM AND USAGE.pdf.
+    -->
+    <style>
+        /* Global Colour Variables and Design Tokens */
+        :root {
+            --bg-main: #02030b;
+            --bg-gradient: radial-gradient(circle at top, #1c1f3b 0%, #050716 45%, #02030b 100%);
+            --card-bg: rgba(15, 18, 40, 0.92);
+            --card-soft-bg: rgba(18, 21, 50, 0.88);
+            --accent-cyan: #4ef2ff;
+            --accent-pink: #ff2f92;
+            --accent-green: #4dff9b;
+            --accent-yello: #ffe25f;
+            --accent-purple: #aa5dff;
+            --muted: rgba(255,255,255,0.65);
+            --border-glow: rgba(120,120,255,0.45);
+            --shadow-strong: 0 0 36px rgba(130,80,255,0.6);
+            --shadow-soft: 0 0 20px rgba(0,0,0,0.65);
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --transition-fast: 0.18s ease-out;
+            --transition-med: 0.28s ease-out;
+
+            --tab-normal-bg: radial-gradient(circle at top, rgba(255,255,255,0.09), rgba(7,10,28,0.96));
+            --tab-normal-border: rgba(130,140,200,0.4);
+            --tab-hover-border-strong: rgba(120,120,255,0.6);
+            --tab-hover-shadow: 0 0 20px rgba(120,120,255,0.35);
+            --tab-active-bg: radial-gradient(circle at top, rgba(255,255,255,0.15), rgba(21,13,51,0.98));
+            --tab-active-border: rgba(103,255,196,0.9);
+            --tab-active-shadow: 0 0 24px rgba(79,255,204,0.6);
+            --tab-completed-bg: radial-gradient(circle at top, rgba(77,255,155,0.1), rgba(10,30,15,0.96));
+            --tab-completed-border: rgba(77,255,155,0.6);
+            --tab-completed-shadow: 0 0 15px rgba(77,255,155,0.4);
+        }
+
+        /* Base styles for the entire page */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-main);
+            background-image: var(--bg-gradient);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header styling */
+        header {
+            background: linear-gradient(to right, rgba(15,18,40,0.95), rgba(6,8,26,0.95));
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-glow);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .teacher-orb {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at center, var(--accent-cyan) 0%, var(--accent-purple) 60%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 25px var(--accent-cyan), 0 0 40px var(--accent-purple);
+            animation: pulse-orb 3s infinite alternate ease-in-out;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulse-orb {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.08); opacity: 1; }
+        }
+
+        .logo-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8em;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 15px rgba(78,242,255,0.7);
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .logo-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9em;
+            color: var(--muted);
+            margin: 0;
+            text-shadow: 0 0 5px rgba(255,255,255,0.2);
+        }
+
+        /* Main application container */
+        .main-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Tab navigation styling */
+        .tab-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-strong);
+            width: 100%;
+            max-width: 1000px;
+            box-sizing: border-box;
+        }
+
+        .tab-item {
+            background: var(--tab-normal-bg);
+            border: 1px solid var(--tab-normal-border);
+            border-radius: var(--radius-md);
+            padding: 12px 20px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1em;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            transition: all var(--transition-med);
+            text-align: center;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .tab-item:hover {
+            border-color: var(--tab-hover-border-strong);
+            box-shadow: var(--tab-hover-shadow);
+            color: var(--accent-cyan);
+        }
+
+        .tab-item.active {
+            background: var(--tab-active-bg);
+            border-color: var(--tab-active-border);
+            box-shadow: var(--tab-active-shadow);
+            color: var(--accent-green);
+            font-weight: bold;
+            cursor: default;
+        }
+
+        .tab-item.completed {
+            background: var(--tab-completed-bg);
+            border-color: var(--tab-completed-border);
+            box-shadow: var(--tab-completed-shadow);
+            color: var(--accent-green);
+        }
+
+        /* Lesson panel styling */
+        .lesson-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-strong);
+            padding: 30px 40px;
+            width: 100%;
+            max-width: 900px;
+            box-sizing: border-box;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .lesson-panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--accent-cyan);
+            font-size: 2.2em;
+            margin-top: 0;
+            text-shadow: 0 0 15px rgba(78,242,255,0.7);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .lesson-panel h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 8px rgba(78,242,255,0.5);
+        }
+
+        .lesson-panel p {
+            line-height: 1.7;
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .lesson-panel strong {
+            color: var(--accent-yello);
+            text-shadow: 0 0 5px rgba(255,226,95,0.3);
+        }
+
+        .expression-highlight {
+            color: var(--accent-pink);
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255,47,146,0.6);
+        }
+
+        .story-section {
+            background: var(--card-soft-bg);
+            border: 1px solid rgba(120,120,255,0.3);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .story-section h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--accent-yello);
+            font-size: 1.2em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(255,226,95,0.4);
+        }
+
+        .separator {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border-glow), transparent);
+            margin: 30px 0;
+        }
+
+        /* Exercise specific styles */
+        .exercise-section {
+            background: var(--card-soft-bg);
+            border: 1px solid rgba(77,255,155,0.3);
+            border-radius: var(--radius-md);
+            padding: 25px;
+            margin-top: 10px;
+        }
+
+        .exercise-section .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .exercise-section label {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: var(--radius-sm);
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exercise-section label:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--accent-purple);
+        }
+
+        .exercise-section label.correct {
+            background: rgba(77,255,155,0.15);
+            border-color: var(--accent-green);
+            box-shadow: 0 0 10px rgba(77,255,155,0.4);
+        }
+
+        .exercise-section label.incorrect {
+            background: rgba(255,47,146,0.15);
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 10px rgba(255,47,146,0.4);
+        }
+
+        .exercise-section input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .exercise-section input[type="radio"]:checked {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .exercise-section input[type="radio"]:checked::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background: #000; /* Dark dot in the center */
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .exercise-section button {
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 12px 25px;
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all var(--transition-med);
+            box-shadow: 0 0 15px rgba(255,47,146,0.4);
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .exercise-section button:hover {
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-cyan));
+            box-shadow: 0 0 20px rgba(170,93,255,0.6);
+            transform: translateY(-2px);
+        }
+
+        .explanation {
+            background: rgba(78,242,255,0.08);
+            border: 1px solid var(--accent-cyan);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-top: 20px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95em;
+        }
+
+        /* Footer styling */
+        footer {
+            background: linear-gradient(to right, rgba(6,8,26,0.95), rgba(15,18,40,0.95));
+            padding: 20px 40px;
+            border-top: 1px solid var(--border-glow);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            font-size: 0.85em;
+            color: var(--muted);
+            margin-top: auto; /* Pushes footer to the bottom */
+        }
+
+        footer span {
+            color: var(--accent-pink);
+        }
+
+        .highlight-name {
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            .logo-title {
+                font-size: 1.5em;
+            }
+            .logo-subtitle {
+                font-size: 0.8em;
+            }
+            .main-container {
+                padding: 20px;
+            }
+            .tab-navigation {
+                padding: 15px;
+                gap: 10px;
+            }
+            .tab-item {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+            .lesson-panel {
+                padding: 25px 20px;
+            }
+            .lesson-panel h2 {
+                font-size: 1.8em;
+            }
+            .lesson-panel h3 {
+                font-size: 1.3em;
+            }
+            .exercise-section button {
+                width: 100%;
+                padding: 10px 15px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <header>
+        <div class="header-content">
+            <div class="teacher-orb"></div>
+            <div>
+                <h1 class="logo-title">Daby's Lego Disruptive Chain Block Method™ 🧠</h1>
+                <p class="logo-subtitle">IMMERSIVE LEARNING PLATFORM 🚀</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APPLICATION CONTAINER -->
+    <div class="main-container">
+        <!-- TAB NAVIGATION -->
+        <div class="tab-navigation" id="tab-navigation">
+            <!-- Tabs will be dynamically inserted here by JavaScript -->
+        </div>
+
+        <!-- LESSON PANEL -->
+        <section class="lesson-panel" id="app">
+            <h2 id="lesson-title">Bem-vindo ao NEXTATION! ✨</h2>
+            <div id="lesson-content">
+                <p>🚨 Esta é a plataforma imersiva que vai mudar a sua forma de se comunicar em inglês. Aqui, você não vai apenas **aprender**; você vai **cair de cabeça** nas situações reais e **pensar como um nativo** antes mesmo de falar. 🤯</p>
+                <p>🧠 Esqueça as aulas chatas de gramática! Focamos em te ensinar o **julgamento**, o **timing**, o **tom** e a **escolha** de palavras, exatamente como um nativo faz. Cada "tab" (situação) é um novo desafio da vida real. 🎯</p>
+                <p>Clique em uma das situações acima para começar sua jornada e transformar seu inglês! 🌟</p>
+                <p style="margin-top: 25px; font-weight: bold; color: var(--accent-green); text-shadow: 0 0 8px #4dff9b;">
+                    Let's make you think in English, not translate! 🗣️
+                </p>
+                <div class="separator"></div>
+                <p style="font-size: 0.9em; text-align: center; color: var(--muted);">
+                    *(O conteúdo específico para cada lição, como as histórias e exercícios, será carregado dinamicamente aqui quando você clicar em uma aba. Este é apenas um placeholder de boas-vindas.)*
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer>
+        <p>&copy; 2026 Crafted with <span>&#10084;</span> by <span class="highlight-name">Daby</span>. All rights reserved.</p>
+        <p>Powered by the 🧠 Lego Disruptive Chain Block Method™.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR DYNAMIC CONTENT AND TAB MANAGEMENT -->
+    <script>
+        const lessons = [
+            {
+                id: 'situation-1',
+                tabTitle: 'Situation 1 📞',
+                expression: 'Sorry, you are breaking up',
+                story_pt: `
+                    <h4>Ligação Ruim com a Vovó 👵</h4>
+                    <p>Maria estava tentando conversar com sua avó pelo telefone, mas a conexão estava péssima. A voz da vovó vinha e ia, cheia de ruídos.</p>
+                    <p>Com um suspiro, Maria disse: <span class="expression-highlight">"Desculpa, a ligação está cortando muito. Não consigo te ouvir direito."</span></p>
+                    <p>A vovó, do outro lado, respondeu: "Ah, essa internet! Tenta de novo, minha filha."</p>
+                `,
+                story_en: `
+                    <h4>Bad Call with Grandma 👵</h4>
+                    <p>Maria was trying to talk to her grandmother on the phone, but the connection was terrible. Grandma's voice kept cutting in and out, full of static.</p>
+                    <p>With a sigh, Maria said: <span class="expression-highlight">"Sorry, you are breaking up. I can't hear you properly."</span></p>
+                    <p>Grandma, on the other end, replied: "Oh, this internet! Try again, my dear."</p>
+                `,
+                english_situation: `
+                    <p>You're on a phone or video call, and the other person's audio is intermittent or unclear due to a bad connection. You need to inform them politely that you can't hear them well. 📶</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Você está em uma videochamada importante e a imagem do seu colega está congelando e o áudio falhando.</p>
+                        <p>Como você o informaria em inglês?</p>
+                    `,
+                    options: [
+                        { text: 'A) "Sorry, your connection is bad."', isCorrect: false },
+                        { text: 'B) "Sorry, you are breaking up."', isCorrect: true },
+                        { text: 'C) "Sorry, I cannot hear you good."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "You are breaking up" é a expressão idiomática perfeita para quando a voz ou imagem de alguém está falhando em uma ligação ou videochamada. É natural e universalmente compreendida. 🗣️</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-2',
+                tabTitle: 'Situation 2 🤒',
+                expression: 'I am not well today',
+                story_pt: `
+                    <h4>Um Dia Ruim no Escritório 😩</h4>
+                    <p>Carlos chegou ao trabalho se sentindo um pouco indisposto. Sua cabeça doía e ele estava com uma leve náusea. Sua colega, Ana, percebeu sua expressão.</p>
+                    <p>Ana perguntou: "Tudo bem, Carlos? Você não parece muito bem."</p>
+                    <p>Carlos respondeu: <span class="expression-highlight">"Não estou muito bem hoje, Ana. Acho que vou pegar leve."</span></p>
+                `,
+                story_en: `
+                    <h4>A Bad Day at the Office 😩</h4>
+                    <p>Carlos arrived at work feeling a bit unwell. His head ached, and he felt slightly nauseous. His colleague, Ana, noticed his expression.</p>
+                    <p>Ana asked: "Are you okay, Carlos? You don't look too good."</p>
+                    <p>Carlos replied: <span class="expression-highlight">"I am not well today, Ana. I think I'll take it easy."</span></p>
+                `,
+                english_situation: `
+                    <p>You're feeling a bit sick, unwell, or generally not at your best physically or mentally. You want to politely inform someone about your condition. 😷</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Seu chefe pergunta por que você está com uma expressão cansada.</p>
+                        <p>Como você diria que não está se sentindo bem hoje?</p>
+                    `,
+                    options: [
+                        { text: 'A) "I am sick today."', isCorrect: false },
+                        { text: 'B) "I am not well today."', isCorrect: true },
+                        { text: 'C) "I feel bad today."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "I am not well today" é uma forma educada e comum de expressar que você não está se sentindo bem, sem ser excessivamente dramático. "I feel bad" pode ser interpretado como "me sinto culpado". 😔</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-3',
+                tabTitle: 'Situation 3 🌃',
+                expression: 'How did last night go?',
+                story_pt: `
+                    <h4>Pós-Festa de Aniversário 🎉</h4>
+                    <p>No dia seguinte à festa de aniversário de seu amigo, Pedro encontra sua amiga Bia na cafeteria. Ele sabe que a festa foi animada e está curioso para saber os detalhes.</p>
+                    <p>Pedro pergunta com um sorriso: <span class="expression-highlight">"E aí, como foi a noite de ontem?"</span></p>
+                    <p>Bia, com uma xícara de café na mão, responde: "Foi ótima! Mas estou um pouco cansada hoje."</p>
+                `,
+                story_en: `
+                    <h4>Post-Birthday Party 🎉</h4>
+                    <p>The day after his friend's birthday party, Pedro meets his friend Bia at the coffee shop. He knows the party was lively and is curious to hear the details.</p>
+                    <p>Pedro asks with a smile: <span class="expression-highlight">"How did last night go?"</span></p>
+                    <p>Bia, with a cup of coffee in hand, replies: "It was great! But I'm a bit tired today."</p>
+                `,
+                english_situation: `
+                    <p>You want to ask someone for an update or a report on an event, meeting, or social gathering that happened in the past. You're interested in the outcome or experience. 🗓️</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Seu colega teve uma entrevista de emprego importante ontem. Você quer saber o resultado.</p>
+                        <p>Como você perguntaria sobre a entrevista?</p>
+                    `,
+                    options: [
+                        { text: 'A) "How was your interview yesterday?"', isCorrect: false },
+                        { text: 'B) "How did your interview go yesterday?"', isCorrect: true },
+                        { text: 'C) "How went your interview yesterday?"', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "How did [something] go?" é a forma mais natural e idiomática de perguntar sobre o resultado ou o andamento de um evento passado. Muitos brasileiros tendem a usar "How was...", que é correto, mas "How did it go?" é mais específico para o processo e o resultado. A estrutura "did...go" é essencial para perguntar sobre o "desenrolar" de algo. Pense em "go" aqui como "acontecer" ou "se desenvolver". 💡</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-4',
+                tabTitle: 'Situation 4 ✅',
+                expression: 'I get it',
+                story_pt: `
+                    <h4>Entendendo a Nova Tarefa 🧑‍💻</h4>
+                    <p>No trabalho, o gerente estava explicando um novo e complexo procedimento para a equipe. No início, João estava um pouco confuso com tantos detalhes.</p>
+                    <p>Depois de uma explicação mais clara, João balançou a cabeça e disse: <span class="expression-highlight">"Ah, agora entendi! Faz todo o sentido."</span></p>
+                    <p>O gerente sorriu, satisfeito por ter sido compreendido.</p>
+                `,
+                story_en: `
+                    <h4>Understanding the New Task 🧑‍💻</h4>
+                    <p>At work, the manager was explaining a new and complex procedure to the team. At first, João was a bit confused with so many details.</p>
+                    <p>After a clearer explanation, João nodded and said: <span class="expression-highlight">"Ah, I get it now! It makes perfect sense."</span></p>
+                    <p>The manager smiled, pleased to have been understood.</p>
+                `,
+                english_situation: `
+                    <p>You've just understood something, perhaps after an explanation or a moment of realization. It's a casual and common way to express comprehension. 🧠</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Seu amigo explica uma piada complexa que você não tinha entendido antes. De repente, você a compreende.</p>
+                        <p>Qual a melhor forma de expressar sua compreensão?</p>
+                    `,
+                    options: [
+                        { text: 'A) "I understand the joke."', isCorrect: false },
+                        { text: 'B) "I get it now!"', isCorrect: true },
+                        { text: 'C) "I comprehend it."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "I get it" é a forma mais natural, comum e idiomática de dizer "entendi" em inglês, especialmente em conversas informais. Embora "I understand" seja gramaticalmente correto, "I get it" soa muito mais nativo e expressa uma compreensão que acabou de acontecer. É a escolha que um nativo faria na maioria das situações cotidianas. Use "I get it" para soar mais fluente e natural! 😉</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-5',
+                tabTitle: 'Situation 5 🚪',
+                expression: 'Come on in',
+                story_pt: `
+                    <h4>Chegando na Casa da Amiga 🏡</h4>
+                    <p>Mariana tocou a campainha da casa de sua amiga Patrícia. A porta se abriu e Patrícia, com um sorriso acolhedor, fez um gesto para que ela entrasse.</p>
+                    <p>Patrícia disse: <span class="expression-highlight">"Entra, Mari! Que bom que você veio."</span></p>
+                    <p>Mariana entrou, sentindo-se imediatamente à vontade.</p>
+                `,
+                story_en: `
+                    <h4>Arriving at a Friend's House 🏡</h4>
+                    <p>Mariana rang the doorbell at her friend Patrícia's house. The door opened, and Patrícia, with a welcoming smile, gestured for her to enter.</p>
+                    <p>Patrícia said: <span class="expression-highlight">"Come on in, Mari! So glad you could make it."</span></p>
+                    <p>Mariana stepped inside, immediately feeling at ease.</p>
+                `,
+                english_situation: `
+                    <p>You are inviting someone to enter a room, building, or your home. It's a friendly and common way to welcome someone inside. 👋</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Seu vizinho está na sua porta e você quer convidá-lo para entrar.</p>
+                        <p>Qual a melhor frase para usar?</p>
+                    `,
+                    options: [
+                        { text: 'A) "Enter, please."', isCorrect: false },
+                        { text: 'B) "Come on in."', isCorrect: true },
+                        { text: 'C) "Get inside."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "Come on in" é a expressão mais natural e acolhedora para convidar alguém a entrar em um espaço. "Enter, please" é muito formal, e "Get inside" pode soar um pouco rude ou como uma ordem. 🏠</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-6',
+                tabTitle: 'Situation 6 😠',
+                expression: "Don't mess with me",
+                story_pt: `
+                    <h4>Ameaça no Jogo de Futebol ⚽</h4>
+                    <p>Durante uma partida de futebol acalorada, um jogador do time adversário começou a provocar Marcos de forma agressiva. Marcos tentou ignorar, mas a provocação continuou.</p>
+                    <p>Finalmente, Marcos se virou e disse com firmeza: <span class="expression-highlight">"Não me enche o saco! É melhor você parar com isso."</span></p>
+                    <p>O outro jogador recuou, percebendo a seriedade no tom de Marcos.</p>
+                `,
+                story_en: `
+                    <h4>Threat in the Soccer Game ⚽</h4>
+                    <p>During a heated soccer match, an opposing player started aggressively provoking Marcos. Marcos tried to ignore it, but the provocation continued.</p>
+                    <p>Finally, Marcos turned around and said firmly: <span class="expression-highlight">"Don't mess with me! You'd better stop that."</span></p>
+                    <p>The other player backed off, sensing the seriousness in Marcos's tone.</p>
+                `,
+                english_situation: `
+                    <p>You are warning someone not to provoke you, bother you, or interfere with you in a negative way. It implies a strong warning against causing trouble. (Note: "Don't fuck with me" is a much stronger, more aggressive, and often offensive version of this expression, typically used in very confrontational or dangerous situations.) 😡</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Seu colega de trabalho está constantemente fazendo piadas de mau gosto sobre você, e você quer que ele pare.</p>
+                        <p>Qual a melhor forma de expressar sua irritação e pedir para ele parar?</p>
+                    `,
+                    options: [
+                        { text: 'A) "Do not joke with me."', isCorrect: false },
+                        { text: 'B) "Don\'t mess with me."', isCorrect: true },
+                        { text: 'C) "Stop bothering me."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "Don't mess with me" é uma expressão idiomática forte e direta para dizer a alguém para não te provocar, enganar ou causar problemas. É mais natural e impactante do que "Stop bothering me" em um contexto de aviso. 🚫</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-7',
+                tabTitle: 'Situation 7 🤢',
+                expression: 'Crappy food',
+                story_pt: `
+                    <h4>Jantar Decepcionante no Restaurante 🍽️</h4>
+                    <p>Fernanda e seu namorado foram a um novo restaurante que havia acabado de abrir. Eles estavam animados, mas a comida que chegou à mesa era uma grande decepção.</p>
+                    <p>Depois de provar, Fernanda sussurrou para ele: <span class="expression-highlight">"Essa comida está horrível, amor. Que decepção!"</span></p>
+                    <p>Ele concordou, desanimado: "Pois é, não valeu a pena."</p>
+                `,
+                story_en: `
+                    <h4>Disappointing Dinner at the Restaurant 🍽️</h4>
+                    <p>Fernanda and her boyfriend went to a new restaurant that had just opened. They were excited, but the food that arrived at the table was a huge disappointment.</p>
+                    <p>After tasting it, Fernanda whispered to him: <span class="expression-highlight">"This is crappy food, honey. What a letdown!"</span></p>
+                    <p>He agreed, disheartened: "Yeah, it wasn't worth it."</p>
+                `,
+                english_situation: `
+                    <p>You are describing food that is of very poor quality, badly prepared, or simply unappetizing. It's an informal and somewhat strong way to express dissatisfaction with a meal. 👎</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Você está em um evento e a comida servida é de péssima qualidade, fria e sem sabor.</p>
+                        <p>Como você descreveria a comida para um amigo?</p>
+                    `,
+                    options: [
+                        { text: 'A) "The food is bad."', isCorrect: false },
+                        { text: 'B) "This is crappy food."', isCorrect: true },
+                        { text: 'C) "The food is not good."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "Crappy food" é uma expressão informal e enfática para descrever comida de má qualidade. É mais forte e expressiva do que simplesmente "bad food" e é comumente usada por nativos em situações informais. 🤮</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-8',
+                tabTitle: 'Situation 8 👎',
+                expression: 'You are so lousy',
+                story_pt: `
+                    <h4>Desempenho Ruim no Jogo Online 🎮</h4>
+                    <p>Lucas e seu amigo Thiago estavam jogando um videogame online, mas Thiago estava tendo um dia terrível, cometendo erros bobos e perdendo todas as rodadas.</p>
+                    <p>Frustrado, Lucas brincou: <span class="expression-highlight">"Thiago, você está péssimo hoje! O que está acontecendo?"</span></p>
+                    <p>Thiago riu: "Eu sei, cara! Não estou no meu dia."</p>
+                `,
+                story_en: `
+                    <h4>Poor Performance in the Online Game 🎮</h4>
+                    <p>Lucas and his friend Thiago were playing an online video game, but Thiago was having a terrible day, making silly mistakes and losing every round.</p>
+                    <p>Frustrated, Lucas joked: <span class="expression-highlight">"Thiago, you are so lousy today! What's going on?"</span></p>
+                    <p>Thiago laughed: "I know, man! I'm just not on my game."</p>
+                `,
+                english_situation: `
+                    <p>You are describing someone's poor performance, skill, or quality in a particular task or general behavior. It's an informal and somewhat critical term, often used in a joking or exasperated way among friends, but can be offensive if used seriously. 📉</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Seu amigo está jogando basquete e erra todos os arremessos.</p>
+                        <p>Como você expressaria, de forma informal, que ele está jogando muito mal?</p>
+                    `,
+                    options: [
+                        { text: 'A) "You are so bad."', isCorrect: false },
+                        { text: 'B) "You are so lousy."', isCorrect: true },
+                        { text: 'C) "You are so poor."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "You are so lousy" é uma forma informal e comum de expressar que alguém está com um desempenho muito ruim ou é de má qualidade em algo. É mais expressivo do que "so bad" e mais específico do que "so poor" (que geralmente se refere a dinheiro). 🗑️</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-9',
+                tabTitle: 'Situation 9 🏃',
+                expression: 'On my way',
+                story_pt: `
+                    <h4>A Caminho do Encontro 🚗</h4>
+                    <p>Ana estava atrasada para encontrar sua amiga no shopping. Ela pegou as chaves e correu para a porta, enquanto mandava uma mensagem rápida.</p>
+                    <p>Ela digitou: <span class="expression-highlight">"Estou a caminho! Chego em uns 10 minutos."</span></p>
+                    <p>Sua amiga respondeu: "Ok, estou te esperando na praça de alimentação."</p>
+                `,
+                story_en: `
+                    <h4>On the Way to the Meeting 🚗</h4>
+                    <p>Ana was running late to meet her friend at the mall. She grabbed her keys and rushed to the door, while sending a quick message.</p>
+                    <p>She typed: <span class="expression-highlight">"On my way! I'll be there in about 10 minutes."</span></p>
+                    <p>Her friend replied: "Okay, I'll be waiting for you at the food court."</p>
+                `,
+                english_situation: `
+                    <p>You are informing someone that you have just left or are currently traveling to a specific destination where you are expected. It's a quick and common update. 📍</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Seu colega de trabalho te liga perguntando onde você está, pois a reunião vai começar.</p>
+                        <p>Você acabou de sair de casa e está indo para o escritório.</p>
+                    `,
+                    options: [
+                        { text: 'A) "I am going."', isCorrect: false },
+                        { text: 'B) "On my way."', isCorrect: true },
+                        { text: 'C) "I am in my way."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "On my way" é a expressão idiomática correta e mais natural para dizer que você está a caminho de algum lugar. É concisa e amplamente utilizada. 🗺️</p>
+                    `
+                }
+            },
+            {
+                id: 'situation-10',
+                tabTitle: 'Situation 10 ⚡',
+                expression: 'Right away',
+                story_pt: `
+                    <h4>Pedido Urgente no Trabalho 🧑‍💻</h4>
+                    <p>O chefe de Marcos entrou em sua sala com um pedido urgente. Ele precisava de um relatório finalizado para uma reunião que começaria em 15 minutos.</p>
+                    <p>O chefe disse: "Marcos, preciso desse relatório agora!"</p>
+                    <p>Marcos, já digitando, respondeu: <span class="expression-highlight">"Pode deixar, chefe! Faço isso imediatamente."</span></p>
+                `,
+                story_en: `
+                    <h4>Urgent Request at Work 🧑‍💻</h4>
+                    <p>Marcos's boss entered his office with an urgent request. He needed a finalized report for a meeting starting in 15 minutes.</p>
+                    <p>The boss said: "Marcos, I need this report now!"</p>
+                    <p>Marcos, already typing, replied: <span class="expression-highlight">"Right away, boss! I'll get it done immediately."</span></p>
+                `,
+                english_situation: `
+                    <p>You are indicating that you will do something immediately, without any delay. It conveys a sense of urgency and prompt action. ⏱️</p>
+                `,
+                exercise: {
+                    question: `
+                        <p>Seu amigo pede para você ajudá-lo com uma tarefa simples que você pode fazer na mesma hora.</p>
+                        <p>Como você responderia que fará isso imediatamente?</p>
+                    `,
+                    options: [
+                        { text: 'A) "I will do it now."', isCorrect: false },
+                        { text: 'B) "Right away."', isCorrect: true },
+                        { text: 'C) "Immediately."', isCorrect: false }
+                    ],
+                    explanation: `
+                        <p><strong style="color: var(--accent-yello);">Por quê?</strong> "Right away" é a expressão mais comum e natural para dizer "imediatamente" ou "já" em inglês, especialmente em conversas. "Immediately" é mais formal, e "I will do it now" é correto, mas "Right away" é mais idiomático para expressar prontidão. 🚀</p>
+                    `
+                }
+            }
+        ];
+
+        let currentLessonIndex = -1;
+        let activeTabElement = null;
+
+        function renderLesson(lessonIndex) {
+            const lesson = lessons[lessonIndex];
+            const lessonContentDiv = document.getElementById('lesson-content');
+            const lessonTitleH2 = document.getElementById('lesson-title');
+
+            lessonTitleH2.innerHTML = `🔹 ${lesson.tabTitle} — <span style="color: var(--accent-yello);">${lesson.expression}</span>`;
+            lessonContentDiv.innerHTML = ''; // Clear previous content
+
+            // Story in Portuguese
+            lessonContentDiv.innerHTML += `
+                <h3 style="color: var(--accent-cyan); text-shadow: 0 0 8px rgba(78,242,255,0.5);">História em Português 🇧🇷</h3>
+                <div class="story-section">
+                    ${lesson.story_pt}
+                </div>
+                <div class="separator"></div>
+            `;
+
+            // Story in English
+            lessonContentDiv.innerHTML += `
+                <h3 style="color: var(--accent-cyan); text-shadow: 0 0 8px rgba(78,242,255,0.5);">Story in English 🇺🇸🇬🇧</h3>
+                <div class="story-section">
+                    ${lesson.story_en}
+                </div>
+                <div class="separator"></div>
+            `;
+
+            // Real-feeling English Situation
+            lessonContentDiv.innerHTML += `
+                <h3 style="color: var(--accent-cyan); text-shadow: 0 0 8px rgba(78,242,255,0.5);">Real-Feeling English Situation 💡</h3>
+                <div class="story-section">
+                    ${lesson.english_situation}
+                </div>
+                <div class="separator"></div>
+            `;
+
+            // Quick Exercise
+            lessonContentDiv.innerHTML += `
+                <h3 style="color: var(--accent-yello); text-shadow: 0 0 8px rgba(255,226,95,0.5);">Quick Exercise ✅</h3>
+                <div class="exercise-section">
+                    ${lesson.exercise.question}
+                    <div class="options" id="exercise-options-${lessonIndex}">
+                        ${lesson.exercise.options.map((option, idx) => `
+                            <label>
+                                <input type="radio" name="exercise-q-${lessonIndex}" value="${idx}" data-correct="${option.isCorrect}">
+                                ${option.text}
+                            </label>
+                        `).join('')}
+                    </div>
+                    <button onclick="checkExerciseAnswer(${lessonIndex})">CHECK ANSWER</button>
+                    <div class="explanation" id="exercise-explanation-${lessonIndex}" style="display: none;">
+                        ${lesson.exercise.explanation}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkExerciseAnswer(lessonIndex) {
+            const optionsDiv = document.getElementById(`exercise-options-${lessonIndex}`);
+            const explanationDiv = document.getElementById(`exercise-explanation-${lessonIndex}`);
+            const radios = optionsDiv.querySelectorAll('input[type="radio"]');
+            let selectedCorrect = false;
+
+            radios.forEach(radio => {
+                const label = radio.closest('label');
+                label.classList.remove('correct', 'incorrect');
+                if (radio.checked) {
+                    if (radio.dataset.correct === 'true') {
+                        label.classList.add('correct');
+                        selectedCorrect = true;
+                    } else {
+                        label.classList.add('incorrect');
+                    }
+                }
+            });
+
+            explanationDiv.style.display = 'block';
+
+            if (selectedCorrect && currentLessonIndex !== -1) {
+                const tabElement = document.querySelector(`.tab-item[data-lesson-id="${lessons[currentLessonIndex].id}"]`);
+                if (tabElement && !tabElement.classList.contains('completed')) {
+                    tabElement.classList.add('completed');
+                }
+            }
+        }
+
+        function setActiveTab(tabElement, lessonIndex) {
+            if (activeTabElement) {
+                activeTabElement.classList.remove('active');
+            }
+            tabElement.classList.add('active');
+            activeTabElement = tabElement;
+            currentLessonIndex = lessonIndex;
+            renderLesson(lessonIndex);
+        }
+
+        // Initialize tabs
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabNavigation = document.getElementById('tab-navigation');
+            lessons.forEach((lesson, index) => {
+                const tabItem = document.createElement('div');
+                tabItem.classList.add('tab-item');
+                tabItem.textContent = lesson.tabTitle;
+                tabItem.dataset.lessonId = lesson.id;
+                tabItem.addEventListener('click', () => setActiveTab(tabItem, index));
+                tabNavigation.appendChild(tabItem);
+            });
+
+            // Set initial active tab (Situation 1)
+            if (lessons.length > 0) {
+                const firstTab = tabNavigation.querySelector('.tab-item');
+                if (firstTab) {
+                    setActiveTab(firstTab, 0);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
